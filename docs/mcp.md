@@ -705,6 +705,8 @@ Waits until the task ends or starts waiting for the person, then returns as `pho
 
 While the task runs, Pinky's agent reads the message before its next step. Once it ended (`done`, `failed`, `cancelled`, `limit_reached`, …), the message carries the same task on under the same `task_id`: the same phone, the same conversation, its steps added to the task's, and the limits counting anew. Returns as `phone_task_status`; follow it with `phone_task_wait`.
 
+A message sent while the model writes its last answer comes too late to be read. The ended task then says so under its status line ("The task ended before it read your last message…"), and the next `phone_task_steer` that carries it on brings that message along.
+
 The model gets your message marked as the agent's, apart from the person's, and is told the person's words win where they differ. Activity shows it as "Claude Code said: “…”", and your task's steps as `your message: “…”`. It approves nothing: risky steps still wait for the person.
 
 The person can write to the task and continue it in Pinky too, as their own. Either way it stays your task: it carries on as your session, with your scope and their rules, never as Pinky's. Your task's steps show their messages as `the person's message in Pinky: “…”`; when they quoted part of Pinky's reply, as `the person's message in Pinky, quoting Pinky's reply: “…”`, or `the person's message in Pinky: a quote of Pinky's reply, with no words of their own` when they sent the quote alone. The steps never hold what they quoted.

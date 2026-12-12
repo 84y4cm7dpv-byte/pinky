@@ -403,13 +403,18 @@ func (a agentTasks) Steer(agent, id, text string) (mcp.Task, error) {
 func taskOf(s Status) mcp.Task {
 	t := mcp.Task{ID: s.ID, Device: s.Device, Task: s.Task, Model: s.Config.Model, Started: s.Started, Ended: s.Ended,
 		End: string(s.End), Summary: s.Summary, Steps: s.Steps, MaxSteps: s.Config.MaxSteps, MaxTime: s.Config.MaxTime,
-		Waited: s.Waited, Elapsed: s.Elapsed(time.Now()), Continues: s.Continues, Pending: len(s.Pending), Cost: s.Cost, MaxCost: s.Config.MaxCost, Tokens: s.Tokens, MaxTok: s.Config.TokenLimit(),
+		Waited: s.Waited, Elapsed: s.Elapsed(time.Now()), Continues: s.Continues, Cost: s.Cost, MaxCost: s.Config.MaxCost, Tokens: s.Tokens, MaxTok: s.Config.TokenLimit(),
 		Priced: s.Priced, Waiting: s.Waiting, First: max(s.LogFirst, 1), Version: s.Version}
 	if !s.Running() && s.Summary == "" {
 		// Pinky's own line for an end it made itself.
 		switch s.End {
 		case StepLimit, TimeLimit, CostLimit, Refused:
 			t.Summary = Describe(s)
+		}
+	}
+	for _, m := range s.Pending {
+		if m.From != "" {
+			t.Unread++
 		}
 	}
 	for _, st := range s.Log {

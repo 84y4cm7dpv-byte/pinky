@@ -8,6 +8,8 @@ import (
 	"testing"
 	"time"
 
+	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
+
 	"github.com/DIYgod/pinky/internal/driver"
 	"github.com/DIYgod/pinky/internal/gateway"
 )
@@ -147,6 +149,43 @@ func TestStepLineMessages(t *testing.T) {
 	} {
 		if got := stepLine(c.step); got != c.want {
 			t.Errorf("stepLine(%+v) = %q, want %q", c.step, got, c.want)
+		}
+	}
+}
+
+// TestTaskResultUnread: a task that ended before it read the agent's
+// messages says so above its summary, and how to have them read, where the
+// task can be carried on. While it runs it may still read them.
+func TestTaskResultUnread(t *testing.T) {
+	const one, two = "ended before it read your last message", "ended before it read your last 2 messages"
+	for _, c := range []struct {
+		end  string // "" while it runs
+		n    int
+		want string
+	}{
+		{"", 1, ""},
+		{"done", 0, ""},
+		{"done", 1, one},
+		{"failed", 2, two},
+		{"steps", 1, one},
+		{"cancelled", 1, one},
+		{"stopped", 1, ""},
+		{"no_key", 1, ""},
+	} {
+		task := Task{ID: "t1", Device: "pixel", Task: "Look around", End: c.end, Summary: "Looked.", Unread: c.n, First: 1}
+		if c.end != "" {
+			task.Ended = time.Now()
+		}
+		res := (&Server{}).taskResult(task, 0, "")
+		text := res.Content[0].(*sdk.TextContent).Text
+		if c.want == "" {
+			if strings.Contains(text, "ended before it read") {
+				t.Errorf("%q with %d unread:\n%s", c.end, c.n, text)
+			}
+			continue
+		}
+		if line := strings.Split(text, "\n")[1]; !strings.Contains(line, c.want) || !strings.Contains(line, "phone_task_steer") {
+			t.Errorf("%q with %d unread:\n%s", c.end, c.n, text)
 		}
 	}
 }
