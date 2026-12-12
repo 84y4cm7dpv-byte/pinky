@@ -92,6 +92,17 @@ func (l *stepLog) step(n int, line string) {
 	fmt.Fprintf(l.w, "%d. %s\n", n, line)
 }
 
+// through returns the last step up to which every step after since is
+// written.
+func (l *stepLog) through(since int) int {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	for l.printed[since+1] {
+		since++
+	}
+	return since
+}
+
 // steps writes the steps an answer lists ("Steps:", then "4. …").
 func (l *stepLog) steps(text string) {
 	_, list, ok := strings.Cut(text, "\nSteps:\n")
@@ -343,7 +354,12 @@ func task(ctx context.Context, cs *sdk.ClientSession, o taskOptions, out io.Writ
 		fmt.Fprintln(out, id)
 		return nil
 	}
-	return taskWait(ctx, cs, id, stepsOf(text), out, log)
+	since := 0
+	if o.sub == "steer" {
+		// The steps before are not news, but the last may still run.
+		since = max(stepsOf(text)-1, 0)
+	}
+	return taskWait(ctx, cs, id, since, out, log)
 }
 
 // taskOnce makes one call and prints its answer.
@@ -375,7 +391,9 @@ func taskWait(ctx context.Context, cs *sdk.ClientSession, id string, since int, 
 			return err
 		}
 		log.steps(text)
-		since = max(since, stepsOf(text))
+		// Not the answer's count of steps: it has the one that runs or waits
+		// for the person, which is listed only once it is done.
+		since = log.through(since)
 		switch status := statusOf(text); status {
 		case "running":
 			waiting = ""
