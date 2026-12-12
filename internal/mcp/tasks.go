@@ -51,8 +51,9 @@ type Task struct {
 	// Continues counts the times it was continued after it ended; the
 	// limits count anew from the last.
 	Continues int
-	// Pending counts the messages it has not read yet.
-	Pending        int
+	// Unread counts the agent's messages it has not read yet; the person's
+	// are theirs to see in Pinky.
+	Unread         int
 	Cost, MaxCost  float64 // US dollars, when Priced
 	Tokens, MaxTok int64   // when not Priced
 	Priced         bool
@@ -461,7 +462,9 @@ func (s *Server) taskResult(t Task, since int, lead string) *sdk.CallToolResult 
 	}
 	parts = append(parts, fmt.Sprintf("steps: %d", t.Steps))
 	b.WriteString(strings.Join(parts, " · ") + "\n")
-	if lead != "" {
+	if n := taskUnread(t); n != "" {
+		b.WriteString(n + "\n")
+	} else if lead != "" {
 		b.WriteString(lead + "\n")
 	}
 	b.WriteString(taskMessage(t) + "\n")
@@ -514,6 +517,26 @@ func taskMessage(t Task) string {
 		return "The model's API did not accept Pinky's key: " + nonEmpty(sum, "no reason given") + ". Ask the person to fix it in Pinky's Settings › Agents › Ask Pinky."
 	}
 	return "The task failed: " + nonEmpty(sum, "no reason given") + "."
+}
+
+// taskUnread says that a task ended before it read the agent's messages:
+// they came while the model wrote its last answer. "" when it read them,
+// and for an end phone_task_steer does not carry on.
+func taskUnread(t Task) string {
+	if t.Running() || t.Unread == 0 {
+		return ""
+	}
+	switch t.End {
+	case "done", "failed", "steps", "time", "cost", "cancelled":
+	default:
+		return ""
+	}
+	what, it := "message", "it"
+	if t.Unread > 1 {
+		what, it = fmt.Sprintf("%d messages", t.Unread), "them"
+	}
+	return "The task ended before it read your last " + what + ". To have " + it + " read, carry the task on with phone_task_steer: " +
+		"Pinky's agent then reads " + it + " with your new message."
 }
 
 // taskUsage is how far a task went against its limits.
