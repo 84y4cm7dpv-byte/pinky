@@ -149,8 +149,13 @@ func (r *Runner) Wait(ctx context.Context, agent, id string, version int) (Statu
 	}
 }
 
-// Cancel ends the task with the ID that agent handed Pinky, as Cancelled.
-// The task's lease ends with it, so the phone is free.
+// cancelWait is how long Cancel waits for the task's end: less than the
+// 5 s `pinky task` gives the call after Ctrl-C.
+const cancelWait = 3 * time.Second
+
+// Cancel ends the task with the ID that agent handed Pinky, as Cancelled,
+// and returns its status once it ended, or as it is after cancelWait. The
+// task's lease ends with it, so the phone is free.
 func (r *Runner) Cancel(agent, id string) (Status, error) {
 	ru := r.find(agent, id)
 	if ru == nil {
@@ -164,6 +169,11 @@ func (r *Runner) Cancel(agent, id string) (Status, error) {
 	ru.mu.Unlock()
 	if running {
 		cancel()
+		ctx, done := context.WithTimeout(r.ctx, cancelWait)
+		defer done()
+		for s := ru.status(); s.Running() && ctx.Err() == nil; {
+			s, _ = r.Wait(ctx, agent, id, s.Version)
+		}
 	}
 	return ru.status(), nil
 }
