@@ -2,6 +2,10 @@
 
 What changed for people in each release of Pinky, newest first. A version is the release's date in Asia/Shanghai and that day's count: 2026.1107.2 is the second release of 7 November 2026. Notes wait under "Unreleased" until the next release takes them; see [docs/RELEASING.md](docs/RELEASING.md).
 
+## Unreleased
+
+- When a new agent connects from two windows at once, allowing it on one card now lets both in. The second card used to stay open, and that window kept waiting for it. Thanks @pseudoyu.
+
 ## 2026.1212.3 (2026-12-12)
 
 - A scheduled task that runs late, after Pinky starts or the computer wakes, now waits up to 15 minutes for a phone that is busy or in use, instead of being skipped at once. Thanks @pseudoyu.
