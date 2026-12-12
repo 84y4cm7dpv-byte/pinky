@@ -2,7 +2,7 @@
 
 Pinky 每个版本给用户带来了哪些变化，最新的在最前面。版本号是发布当天的日期（Asia/Shanghai 时区）加上当天的序号：2026.1107.2 是 2026 年 11 月 7 日的第二个版本。还没发布的说明先放在“Unreleased”下面，由下一个版本带走。英文版见 [CHANGELOG.md](CHANGELOG.md)；发布流程见 [docs/RELEASING.md](docs/RELEASING.md)。
 
-## Unreleased
+## 2026.1212.8 (2026-12-12)
 
 - iPhone 的读屏服务暂时没有响应时，从第二次读取失败起，Pinky 会告诉智能体这通常一两分钟内会恢复，请隔大约 15 秒再读，不再只给一句超时。感谢 @bbnotcode。
 - 手动编辑 `rules.yaml` 或 `apps.yaml` 时拼错的字段名（比如把 `ids` 写成 `id`）不再被悄悄忽略：「设置 › 安全」会指出出错的行，在你改好之前 Pinky 继续使用原来的规则。感谢 @pseudoyu。
