@@ -2,7 +2,7 @@
 
 Pinky 每个版本给用户带来了哪些变化，最新的在最前面。版本号是发布当天的日期（Asia/Shanghai 时区）加上当天的序号：2026.1107.2 是 2026 年 11 月 7 日的第二个版本。还没发布的说明先放在“Unreleased”下面，由下一个版本带走。英文版见 [CHANGELOG.md](CHANGELOG.md)；发布流程见 [docs/RELEASING.md](docs/RELEASING.md)。
 
-## Unreleased
+## 2026.1213.1 (2026-12-13)
 
 - 在「添加手机 › Android › 按 IP 地址连接」里添加的 Android 手机，在 Pinky、adb 或电脑重启后会自动重连，离线时也会说明原因。在 Pinky 里移除这类手机时，不会再关掉另一台电脑为它开启的网络连接。感谢 @pseudoyu。
 
