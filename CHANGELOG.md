@@ -2,6 +2,11 @@
 
 What changed for people in each release of Pinky, newest first. A version is the release's date in Asia/Shanghai and that day's count: 2026.1107.2 is the second release of 7 November 2026. Notes wait under "Unreleased" until the next release takes them; see [docs/RELEASING.md](docs/RELEASING.md).
 
+## Unreleased
+
+- When an iPhone's screen reader stops answering for a while, agents are now told after the second failed read that it often comes back within a minute or two, and to wait about 15 seconds before reading again, instead of only seeing a timeout. Thanks @bbnotcode.
+- A misspelled field in `rules.yaml` or `apps.yaml` that you edit by hand, such as `id` for `ids`, is no longer passed over silently: Settings › Safety says which line is wrong, and Pinky keeps the rules it had until you fix it. Thanks @pseudoyu.
+
 ## 2026.1212.7 (2026-12-12)
 
 - Typing into a long text editor on an iPhone, such as an app's configuration editor, is no longer refused as a password or code field because of what the text in it says. When Pinky does refuse typing there, it now says what made it take the field for one. Thanks @bbnotcode.
