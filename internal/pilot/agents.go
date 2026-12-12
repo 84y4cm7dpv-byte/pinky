@@ -172,7 +172,10 @@ func (r *Runner) Cancel(agent, id string) (Status, error) {
 		ctx, done := context.WithTimeout(r.ctx, cancelWait)
 		defer done()
 		for s := ru.status(); s.Running() && ctx.Err() == nil; {
-			s, _ = r.Wait(ctx, agent, id, s.Version)
+			var err error
+			if s, err = r.Wait(ctx, agent, id, s.Version); err != nil {
+				break // forgotten meanwhile: its zero Status looks running
+			}
 		}
 	}
 	return ru.status(), nil
