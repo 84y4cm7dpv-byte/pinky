@@ -2,7 +2,7 @@
 
 Pinky 每个版本给用户带来了哪些变化，最新的在最前面。版本号是发布当天的日期（Asia/Shanghai 时区）加上当天的序号：2026.1107.2 是 2026 年 11 月 7 日的第二个版本。还没发布的说明先放在“Unreleased”下面，由下一个版本带走。英文版见 [CHANGELOG.md](CHANGELOG.md)；发布流程见 [docs/RELEASING.md](docs/RELEASING.md)。
 
-## Unreleased
+## 2026.1213.3 (2026-12-13)
 
 - Android 手机上的其他智能体（比如 Termux 里的 Claude Code）正在使用这台手机时，手机上 Pinky 自己的界面现在会显示出来，并提供「停止」按钮；「开始」会等它用完，悬浮按钮也会暂时隐藏，不再挡住它的操作。感谢 @pseudoyu。
 
