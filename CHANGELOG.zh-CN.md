@@ -2,6 +2,13 @@
 
 Pinky 每个版本给用户带来了哪些变化，最新的在最前面。版本号是发布当天的日期（Asia/Shanghai 时区）加上当天的序号：2026.1107.2 是 2026 年 11 月 7 日的第二个版本。还没发布的说明先放在“Unreleased”下面，由下一个版本带走。英文版见 [CHANGELOG.md](CHANGELOG.md)；发布流程见 [docs/RELEASING.md](docs/RELEASING.md)。
 
+## Unreleased
+
+- Android 手机上的 Pinky 到了定时任务的时间时，如果这部手机上的其他智能体（比如 Termux 里的 Claude Code）正在使用手机，现在会等它最多 15 分钟，不再直接失败、丢掉这一次。感谢 @pseudoyu。
+- 按 IP 地址或 Tailscale 地址连接一部还没允许过这台电脑的 Android 手机时，Pinky 现在会等你在手机上点“允许”，不再立即失败。感谢 @pseudoyu。
+- iPhone 的读屏服务没有响应时，批量操作里“一直滑到某段文字出现为止”的步骤，不会再停在还在屏幕外的那一行。感谢 @pseudoyu。
+- 「帮助 › 发送反馈…」附带的诊断信息里不再包含任务标题和 Tailscale 登录名。感谢 @pseudoyu。
+
 ## 2026.1213.1 (2026-12-13)
 
 - 在「添加手机 › Android › 按 IP 地址连接」里添加的 Android 手机，在 Pinky、adb 或电脑重启后会自动重连，离线时也会说明原因。在 Pinky 里移除这类手机时，不会再关掉另一台电脑为它开启的网络连接。感谢 @pseudoyu。
