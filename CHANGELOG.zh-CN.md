@@ -2,6 +2,10 @@
 
 Pinky 每个版本给用户带来了哪些变化，最新的在最前面。版本号是发布当天的日期（Asia/Shanghai 时区）加上当天的序号：2026.1107.2 是 2026 年 11 月 7 日的第二个版本。还没发布的说明先放在“Unreleased”下面，由下一个版本带走。英文版见 [CHANGELOG.md](CHANGELOG.md)；发布流程见 [docs/RELEASING.md](docs/RELEASING.md)。
 
+## Unreleased
+
+- 给手机设置模拟位置时，纬度或经度为 NaN 现在会被拒绝，不再传给手机。感谢 @sarankumar1325。
+
 ## 2026.1213.8 (2026-12-13)
 
 - 差一点到下一个单位的大小，现在直接按下一个单位显示：1 MB 而不是 1000 KB，1 TB 而不是 1000 GB。感谢 @sarankumar1325。
