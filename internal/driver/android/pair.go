@@ -146,7 +146,9 @@ func (p *Provider) ConnectWiFi(ctx context.Context, addr string) (driver.Info, e
 	parent := ctx
 	ctx, cancel := context.WithTimeout(ctx, connectTimeout)
 	defer cancel()
-	if err := p.connectAddr(ctx, addr); err != nil {
+	// A phone that asks the person to allow this computer is connected
+	// too, and waited for below.
+	if err := p.connectAddr(ctx, addr); err != nil && !errors.Is(err, adb.ErrUnauthorized) {
 		return driver.Info{}, wrapErr(err)
 	}
 	offline := func() error {

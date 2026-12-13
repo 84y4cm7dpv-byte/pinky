@@ -285,6 +285,22 @@ func TestTailnetList(t *testing.T) {
 	}
 }
 
+// TestConnectTailnetWaitsForAllow: as TestConnectWiFiWaitsForAllow, at a
+// Tailscale address.
+func TestConnectTailnetWaitsForAllow(t *testing.T) {
+	f, _, _, p := newNetFake(t)
+	f.set(func(f *fakeADB) { f.connectOK[tailSerial], f.asksAllow = true, true })
+	tap := time.AfterFunc(500*time.Millisecond, func() { f.allow(tailSerial) })
+	defer tap.Stop()
+	info, err := p.ConnectTailnet(context.Background(), tailAddr)
+	if err != nil || info.ID != piHW || info.State != driver.StateOnline {
+		t.Fatalf("ConnectTailnet = %+v, %v", info, err)
+	}
+	if n, kept := p.net.get(piHW); !kept || n.tailSerial() != tailSerial {
+		t.Errorf("kept %+v, %v", n, kept)
+	}
+}
+
 func TestConnectTailnet(t *testing.T) {
 	f, _, ts, p := newNetFake(t)
 	ctx := context.Background()
