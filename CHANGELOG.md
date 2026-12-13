@@ -2,7 +2,7 @@
 
 What changed for people in each release of Pinky, newest first. A version is the release's date in Asia/Shanghai and that day's count: 2026.1107.2 is the second release of 7 November 2026. Notes wait under "Unreleased" until the next release takes them; see [docs/RELEASING.md](docs/RELEASING.md).
 
-## Unreleased
+## 2026.1213.6 (2026-12-13)
 
 - On an iPhone whose connection is slow, screen reads no longer take ten seconds or more each when the phone is slow to list its running apps. Thanks @bbnotcode.
 
