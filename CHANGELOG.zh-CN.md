@@ -2,7 +2,7 @@
 
 Pinky 每个版本给用户带来了哪些变化，最新的在最前面。版本号是发布当天的日期（Asia/Shanghai 时区）加上当天的序号：2026.1107.2 是 2026 年 11 月 7 日的第二个版本。还没发布的说明先放在“Unreleased”下面，由下一个版本带走。英文版见 [CHANGELOG.md](CHANGELOG.md)；发布流程见 [docs/RELEASING.md](docs/RELEASING.md)。
 
-## Unreleased
+## 2026.1213.7 (2026-12-13)
 
 - Mac 已经连着 iPhone 的个人热点时再打开 Pinky，现在也能在热点上找到这台 iPhone，不会一直离线。感谢 @SamuelZ12。
 - macOS 不允许 Pinky 在网络上查找 iPhone 时，iPhone 的「体检」现在会说明，并能打开“本地网络”设置。
