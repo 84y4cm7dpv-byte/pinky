@@ -2,7 +2,7 @@
 
 Pinky 每个版本给用户带来了哪些变化，最新的在最前面。版本号是发布当天的日期（Asia/Shanghai 时区）加上当天的序号：2026.1107.2 是 2026 年 11 月 7 日的第二个版本。还没发布的说明先放在“Unreleased”下面，由下一个版本带走。英文版见 [CHANGELOG.md](CHANGELOG.md)；发布流程见 [docs/RELEASING.md](docs/RELEASING.md)。
 
-## Unreleased
+## 2026.1213.2 (2026-12-13)
 
 - Android 手机上的 Pinky 到了定时任务的时间时，如果这部手机上的其他智能体（比如 Termux 里的 Claude Code）正在使用手机，现在会等它最多 15 分钟，不再直接失败、丢掉这一次。感谢 @pseudoyu。
 - 按 IP 地址或 Tailscale 地址连接一部还没允许过这台电脑的 Android 手机时，Pinky 现在会等你在手机上点“允许”，不再立即失败。感谢 @pseudoyu。
