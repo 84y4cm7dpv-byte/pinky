@@ -1,0 +1,33 @@
+name: Build unsigned IPA
+on:
+  push:
+    paths: ['.github/workflows/build-ipa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Install xcodegen
+        run: brew install xcodegen
+      - name: Build PinkyLite unsigned
+        run: PINKY_SIGN=0 sh ios/build.sh lite
+      - name: Package IPA
+        run: |
+          APP=$(find ios/app/build/dd/Build/Products -name 'PinkyLite.app' -maxdepth 3 | head -n 1)
+          echo "app=$APP"
+          test -n "$APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry PinkyLite-unsigned.ipa Payload
+          ls -lh PinkyLite-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PinkyLite-unsigned-ipa
+          path: PinkyLite-unsigned.ipa
