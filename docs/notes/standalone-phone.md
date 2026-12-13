@@ -83,7 +83,7 @@ An accessibility service the person turns on in Settings can read and act on eve
   - Redacted screenshots, as above.
   - Views marked `accessibilityDataSensitive` (Android 14) are left out of the tree, and non-tool services cannot act on them ([View](https://developer.android.com/reference/android/view/View#setAccessibilityDataSensitive(int)) [P]).
   - Payment and password screens that use these mean the agent hands over to the person, as it should anyway.
-- **The lock screen.** It cannot unlock the phone. The person unlocks it, and Pinky works until the screen goes off; a wake lock keeps it on while a task runs, at a battery cost.
+- **The lock screen.** It cannot unlock the phone. The person unlocks it, and Pinky works until the screen goes off; a wake lock keeps it on while a task runs, at a battery cost. A screen that is off counts as locked (`device_locked`), also on a phone with no lock screen or one that locks only a while later: Android shows no keyguard then and lists no app, and an agent would read an empty screen again and again.
 
 ### The shell tier: adb from the phone itself
 
