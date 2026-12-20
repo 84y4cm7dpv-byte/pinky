@@ -1,0 +1,30 @@
+name: LiquidGlass
+options:
+  bundleIdPrefix: com.naiwa
+  deploymentTarget:
+    iOS: "26.0"
+targets:
+  LiquidGlass:
+    type: application
+    platform: iOS
+    sources:
+      - LiquidGlass
+    info:
+      path: LiquidGlass/Info.plist
+      properties:
+        CFBundleDisplayName: 液态玻璃
+        UILaunchStoryboardName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSPhotoLibraryUsageDescription: 选一张照片当背景，看玻璃拖在照片上的效果
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.naiwa.liquidglass
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
