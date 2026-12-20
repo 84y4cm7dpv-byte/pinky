@@ -1,0 +1,57 @@
+name: Build Liquid Glass IPA
+on:
+  push:
+    branches: [liquid-glass]
+    paths:
+      - 'liquid-glass/**'
+      - '.github/workflows/build-liquid-glass.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Xcode
+        run: |
+          ls /Applications | grep -i xcode || true
+          xcodebuild -version
+      - name: Install xcodegen
+        run: brew install xcodegen
+      - name: Generate project
+        working-directory: liquid-glass
+        run: xcodegen generate
+      - name: Build unsigned
+        working-directory: liquid-glass
+        run: |
+          xcodebuild -project LiquidGlass.xcodeproj -scheme LiquidGlass \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            build 2>&1 | tee build.log
+          exit ${PIPESTATUS[0]}
+      - name: Package IPA
+        run: |
+          APP=$(find liquid-glass/build/dd/Build/Products -name 'LiquidGlass.app' -maxdepth 3 | head -n 1)
+          echo "app=$APP"
+          test -n "$APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry LiquidGlass-unsigned.ipa Payload
+          ls -lh LiquidGlass-unsigned.ipa
+          shasum -a 256 LiquidGlass-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LiquidGlass-unsigned-ipa
+          path: LiquidGlass-unsigned.ipa
+      - name: Publish IPA to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create liquid-glass-v1 LiquidGlass-unsigned.ipa \
+            --title "液态玻璃 LiquidGlass 未签名 IPA" \
+            --notes "下载 LiquidGlass-unsigned.ipa，用全能签签名安装。需要 iOS 26 或更新。" \
+            --target liquid-glass \
+          || gh release upload liquid-glass-v1 LiquidGlass-unsigned.ipa --clobber
